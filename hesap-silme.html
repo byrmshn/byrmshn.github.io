@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HaniMani hesabınızın ve ilişkili verilerinizin silinmesini talep edin.">
+  <meta name="robots" content="index, follow">
+  <title>Hesap ve Veri Silme Talebi | HaniMani</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f3f6fb; color: #18253b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.6; }
+    a { color: #1456a0; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #21a6bd; outline-offset: 3px; }
+    .header { background: #102542; color: white; }
+    .header-inner, .layout, .footer-inner { width: min(100% - 2rem, 900px); margin: auto; }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { color: white; font-size: 1.35rem; font-weight: 800; text-decoration: none; }
+    .header nav a { color: white; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .header nav a + a { margin-left: 1.2rem; }
+    .layout { padding-block: clamp(2rem, 5vw, 4rem); }
+    .eyebrow { color: #166987; font-size: .85rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; margin: .5rem 0 1rem; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 1rem; }
+    p { margin: .75rem 0; }
+    .intro { max-width: 70ch; font-size: 1.08rem; }
+    .panel { background: white; border: 1px solid #dbe4ef; border-radius: 16px; box-shadow: 0 8px 28px rgb(18 43 75 / 6%); padding: clamp(1.25rem, 4vw, 2rem); margin-top: 1.5rem; }
+    ol { padding-left: 1.4rem; margin-bottom: 0; }
+    li + li { margin-top: .6rem; }
+    label { display: block; font-weight: 700; margin: 1.25rem 0 .4rem; }
+    input[type="email"], textarea { display: block; width: 100%; border: 1px solid #8b9db2; border-radius: 8px; background: white; color: #18253b; font: inherit; padding: .75rem .9rem; }
+    textarea { min-height: 100px; resize: vertical; }
+    .hint { color: #46566a; font-size: .9rem; }
+    .check { display: flex; align-items: start; gap: .7rem; font-weight: 500; }
+    .check input { margin-top: .42rem; flex: 0 0 auto; }
+    .button { display: inline-block; border: 0; border-radius: 8px; background: #1456a0; color: white; font: inherit; font-weight: 750; padding: .85rem 1.2rem; cursor: pointer; }
+    .button:hover { background: #0e427d; }
+    .status { border-left: 4px solid #166987; background: #edf7fa; padding: .85rem 1rem; margin-top: 1rem; }
+    .status[hidden] { display: none; }
+    .notice { border-left: 4px solid #bf8b2f; background: #fff8e9; padding: .85rem 1rem; margin-top: 1rem; }
+    .footer { border-top: 1px solid #dbe4ef; background: white; }
+    .footer-inner { padding-block: 1.4rem; display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; align-items: center; justify-content: space-between; }
+    @media (max-width: 550px) { .header-inner { align-items: start; flex-direction: column; padding-block: 1rem; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/">HaniMani</a>
+      <nav aria-label="Sayfa bağlantıları"><a href="/">Ana Sayfa</a><a href="/gizlilik.html">Gizlilik Politikası</a></nav>
+    </div>
+  </header>
+  <main class="layout">
+    <span class="eyebrow">HaniMani hesap işlemleri</span>
+    <h1>Hesap ve veri silme talebi</h1>
+    <p class="intro">HaniMani hesabınızın ve hesabınızla ilişkili verilerinizin silinmesini buradan talep edebilirsiniz. Uygulamayı yüklemeniz veya uygulamada oturum açmanız gerekmez.</p>
+
+    <section class="panel" aria-labelledby="app-heading">
+      <h2 id="app-heading">Uygulama içinden silme</h2>
+      <p>Hesabınıza erişiminiz varsa <strong>Hesap Ayarları → Hesabımı Sil</strong> yolunu izleyin. Ekrandaki onay adımlarını tamamlayın.</p>
+      <p>Uygulamaya erişemiyorsanız aşağıdaki talep yolunu kullanın.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="request-heading">
+      <h2 id="request-heading">Web üzerinden silme talebi</h2>
+      <p>Hesabınızla ilişkili e-posta adresini yazın. Kimliğinizi doğrulamak ve talebinizi işlemek için bu adres üzerinden sizinle iletişime geçilebilir. Şifre, ödeme kartı veya finansal kayıt göndermeyin.</p>
+      <form id="deletion-form" action="mailto:destek.hanimani@gmail.com" method="post" enctype="text/plain">
+        <label for="account-email">HaniMani hesabındaki e-posta adresi</label>
+        <input id="account-email" name="account-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+        <label for="details">Ek bilgi <span class="hint">(isteğe bağlı)</span></label>
+        <textarea id="details" name="details" maxlength="500" aria-describedby="details-hint"></textarea>
+        <p id="details-hint" class="hint">Örneğin hesabınıza erişemiyorsanız bunu belirtebilirsiniz. Hassas finansal bilgi eklemeyin.</p>
+        <label class="check" for="confirmation"><input id="confirmation" name="confirmation" value="yes" type="checkbox" required> <span>HaniMani hesabımın ve ilişkili verilerin silinmesini talep ediyorum.</span></label>
+        <button class="button" type="submit">E-posta taslağını aç</button>
+      </form>
+      <p id="mail-status" class="status" role="status" hidden>E-posta uygulamanızda taslak açıldıysa lütfen <strong>Gönder</strong> düğmesine basın. E-posta gönderilmeden silme talebi ulaşmaz.</p>
+      <p>Bu sayfa e-posta uygulamanızda talebin taslağını açar; gönderimi sizin tamamlamanız gerekir. Doğrudan yazmak isterseniz <a href="mailto:destek.hanimani@gmail.com?subject=HaniMani%20hesap%20ve%20veri%20silme%20talebi">destek.hanimani@gmail.com</a> adresine “HaniMani hesap ve veri silme talebi” konulu e-posta gönderin. Hesabınıza bağlı adresi belirtin.</p>
+      <noscript><p class="notice">E-posta uygulamanız açılmazsa yukarıdaki adrese doğrudan e-posta gönderin.</p></noscript>
+    </section>
+
+    <section class="panel" aria-labelledby="process-heading">
+      <h2 id="process-heading">Silinecek ve saklanacak veriler</h2>
+      <ol>
+        <li>Destek ekibi hesap sahipliğini doğrulamak için sizinle iletişime geçebilir.</li>
+        <li>Doğrulamadan sonra HaniMani hesabı (giriş kimliği ve e-posta adresi) ile kontrolümüzdeki hesaba bağlı kayıtların silinmesi işleme alınır. Google Drive bulut yedeği veya üçüncü taraf hizmetler için ek işlem gerekiyorsa size açıklanır.</li>
+        <li>Yalnızca cihazınızda bulunan finansal kayıtlara web üzerinden erişilemez; bu kayıtları kaldırmak için cihazınızdaki uygulama verilerini silmeniz gerekir.</li>
+      </ol>
+      <p>Silme talebi e-postası ve kimlik doğrulama yazışmaları, talep kapandıktan sonra <strong>30 gün</strong> tutulur ve ardından silinir.</p>
+      <p class="notice">Hesap silme, Google Play üzerinden başlatılmış aboneliği otomatik olarak iptal etmeyebilir. Varsa aboneliğinizi Google Play'deki abonelik ayarlarından ayrıca yönetin.</p>
+      <p>Veri işleme ve saklama hakkında daha fazla bilgi için <a href="/gizlilik.html">HaniMani Gizlilik Politikası</a>'nı inceleyin.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>© HaniMani</span><a href="/gizlilik.html">Gizlilik Politikası</a><a href="mailto:destek.hanimani@gmail.com">Destek</a></div></footer>
+  <script>
+    (function () {
+      var form = document.getElementById('deletion-form');
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) return;
+        event.preventDefault();
+        var email = document.getElementById('account-email').value.trim();
+        var details = document.getElementById('details').value.trim();
+        var body = 'HaniMani hesabımın ve ilişkili verilerimin silinmesini talep ediyorum.\n\nHesap e-postası: ' + email;
+        if (details) body += '\nEk bilgi: ' + details;
+        body += '\n\nGerekli kimlik doğrulaması için benimle iletişime geçebilirsiniz.';
+        document.getElementById('mail-status').hidden = false;
+        window.location.href = 'mailto:destek.hanimani@gmail.com?subject=' + encodeURIComponent('HaniMani hesap ve veri silme talebi') + '&body=' + encodeURIComponent(body);
+      });
+    }());
+  </script>
+</body>
+</html>
